@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Kelola Data Lokasi Menara</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f5f5f5; color: #333; display: flex; min-height: 100vh; }
+
+        /* Grayscale Skeleton Utilities */
+        .wf-box-crossed {
+            border: 2px solid #555; background-color: #eee; position: relative; overflow: hidden;
+        }
+        .wf-box-crossed::before, .wf-box-crossed::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px)),
+                        linear-gradient(to bottom right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px));
+        }
+        .wf-title-line { height: 14px; background-color: #555; margin-bottom: 6px; border-radius: 2px; }
+        .wf-text-line { height: 10px; background-color: #aaa; margin-bottom: 6px; border-radius: 2px; }
+        .wf-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            border: 2px solid #222; background: #fff; color: #222; font-weight: bold;
+            font-size: 11px; padding: 8px 14px; text-transform: uppercase; cursor: pointer;
+        }
+
+        /* Sidebar & Layout */
+        .sidebar { width: 250px; background: #222; color: #fff; border-right: 2px solid #333; display: flex; flex-direction: column; flex-shrink: 0; }
+        .sidebar-header { padding: 20px; border-bottom: 2px solid #444; display: flex; align-items: center; gap: 10px; }
+        .sidebar-menu { list-style: none; padding: 15px 0; flex: 1; }
+        .menu-item { padding: 12px 20px; font-size: 13px; font-weight: bold; border-left: 4px solid transparent; display: flex; align-items: center; gap: 10px; color: #ccc; }
+        .menu-item.active { background: #333; color: #fff; border-left-color: #fff; }
+
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow-x: hidden; }
+        .top-navbar { height: 60px; background: #fff; border-bottom: 2px solid #333; padding: 0 25px; display: flex; justify-content: space-between; align-items: center; }
+
+        .content-body { padding: 25px; display: flex; flex-direction: column; gap: 20px; }
+
+        /* Top Action Card */
+        .action-card { border: 2px solid #333; background: #fff; padding: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .action-group { display: flex; gap: 10px; }
+
+        /* Table Container Card */
+        .table-card { border: 2px solid #333; background: #fff; padding: 20px; overflow: hidden; }
+        .table-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+        .search-input { border: 2px solid #555; padding: 6px 12px; width: 240px; font-size: 12px; }
+
+        /* Table Responsive */
+        .table-responsive { overflow-x: auto; max-width: 100%; border: 1px solid #ccc; }
+        .wf-table { width: 100%; border-collapse: collapse; font-size: 11px; white-space: nowrap; }
+        .wf-table th, .wf-table td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; }
+        .wf-table th { background: #eee; font-weight: bold; text-transform: uppercase; }
+
+        .action-icon-btn { display: inline-block; border: 1px solid #333; padding: 2px 6px; font-weight: bold; font-size: 10px; background: #fff; margin-right: 2px; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="wf-box-crossed" style="width: 28px; height: 28px;"></div>
+            <div>
+                <div class="wf-title-line" style="width: 100px; background: #fff; height: 12px;"></div>
+                <div class="wf-text-line" style="width: 60px; background: #888; height: 6px;"></div>
+            </div>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="menu-item">[ Dashboard ]</li>
+            <li class="menu-item active">[ Kelola Lokasi Menara ]</li>
+            <li class="menu-item">[ Data Provider (FO) ]</li>
+            <li class="menu-item">[ Data Tiang FO ]</li>
+            <li class="menu-item">[ Map Fiber Optik ]</li>
+            <li class="menu-item">[ Manajemen Akun ]</li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+        <header class="top-navbar">
+            <div class="wf-title-line" style="width: 160px; height: 16px; margin: 0;"></div>
+            <span style="font-weight: bold; font-size: 12px;">[ Admin Profil ]</span>
+        </header>
+
+        <div class="content-body">
+
+            <!-- TOP ACTION BUTTONS -->
+            <div class="action-card">
+                <button class="wf-btn" style="background: #222; color: #fff;">[ + TAMBAH LOKASI MENARA ]</button>
+                <div class="action-group">
+                    <button class="wf-btn">[ EXPORT EXCEL ]</button>
+                    <button class="wf-btn">[ IMPORT EXCEL ]</button>
+                </div>
+            </div>
+
+            <!-- TABLE DATA LOCATIONS -->
+            <div class="table-card">
+                <div class="table-toolbar">
+                    <input type="text" class="search-input" placeholder="[ Cari Lokasi / Provider... ]">
+                    <button class="wf-btn" style="border-color: #888; color: #666;">[ Hapus Terpilih (0) ]</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="wf-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox"></th>
+                                <th>No</th>
+                                <th>Provider</th>
+                                <th>Alamat</th>
+                                <th>Desa</th>
+                                <th>Kecamatan</th>
+                                <th>Tinggi (m)</th>
+                                <th>Penyewa</th>
+                                <th>Kaki</th>
+                                <th>Tahun</th>
+                                <th>Pemilik Lahan</th>
+                                <th>Masa Sewa</th>
+                                <th>Tgl Survei</th>
+                                <th>Lama Sewa</th>
+                                <th>Penanggung Jawab</th>
+                                <th>Email</th>
+                                <th>No Telepon</th>
+                                <th>Tgl Rek. Surat</th>
+                                <th>No Pengantar</th>
+                                <th>No Rekomendasi</th>
+                                <th>Latitude</th>
+                                <th>Longitude</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>1</td>
+                                <td>PT Mitratel</td>
+                                <td>Jl. Raya Kalidawir No 45</td>
+                                <td>Kalidawir</td>
+                                <td>Kalidawir</td>
+                                <td>42.50</td>
+                                <td>3</td>
+                                <td>4</td>
+                                <td>2020</td>
+                                <td>H. Ahmad</td>
+                                <td>2020-2030</td>
+                                <td>15-08-2023</td>
+                                <td>10 Thn</td>
+                                <td>Budi S.</td>
+                                <td>admin@mitratel.co.id</td>
+                                <td>081234567890</td>
+                                <td>10-09-2023</td>
+                                <td>500/123/2023</td>
+                                <td>050/456/REK/2023</td>
+                                <td>-8.064632</td>
+                                <td>111.900006</td>
+                                <td>
+                                    <span class="action-icon-btn">[ Li ]</span>
+                                    <span class="action-icon-btn">[ Ed ]</span>
+                                    <span class="action-icon-btn">[ Ha ]</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>2</td>
+                                <td>PT Protelindo</td>
+                                <td>Jl. Pahlawan No. 12</td>
+                                <td>Kedungwaru</td>
+                                <td>Kedungwaru</td>
+                                <td>36.00</td>
+                                <td>2</td>
+                                <td>3</td>
+                                <td>2019</td>
+                                <td>Rudi H.</td>
+                                <td>2019-2029</td>
+                                <td>20-07-2023</td>
+                                <td>10 Thn</td>
+                                <td>Siti A.</td>
+                                <td>info@protelindo.net</td>
+                                <td>081987654321</td>
+                                <td>05-08-2023</td>
+                                <td>500/110/2023</td>
+                                <td>050/330/REK/2023</td>
+                                <td>-8.055120</td>
+                                <td>111.912300</td>
+                                <td>
+                                    <span class="action-icon-btn">[ Li ]</span>
+                                    <span class="action-icon-btn">[ Ed ]</span>
+                                    <span class="action-icon-btn">[ Ha ]</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- LOCATION MAP PREVIEW CARD -->
+            <div class="table-card">
+                <div class="wf-title-line" style="width: 140px; height: 14px; margin-bottom: 12px;"></div>
+                <div class="wf-box-crossed" style="height: 200px;" title="[ Leaflet Map Preview Lokasi Menara Selected ]"></div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

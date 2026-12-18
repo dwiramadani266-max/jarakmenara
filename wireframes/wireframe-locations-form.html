@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Form Tambah/Edit Lokasi Menara</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f5f5f5; color: #333; line-height: 1.5; padding: 20px; }
+
+        /* Container / Modal Wrapper */
+        .modal-container { max-width: 900px; margin: 0 auto; background: #fff; border: 2px solid #333; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+
+        /* Header */
+        .modal-header { padding: 18px 25px; background: #222; color: #fff; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #333; }
+        .modal-title { font-size: 16px; font-weight: bold; text-transform: uppercase; }
+
+        /* Body Scrollable */
+        .modal-body { padding: 25px; max-height: calc(100vh - 140px); overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+
+        /* Section Cards */
+        .section-card { border: 2px solid #444; background: #fafafa; padding: 18px; }
+        .section-header { border-bottom: 2px solid #ccc; padding-bottom: 8px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .section-icon { width: 24px; height: 24px; border: 1px solid #333; background: #eee; display: inline-block; }
+        .section-title { font-size: 13px; font-weight: bold; text-transform: uppercase; color: #111; }
+        .section-subtitle { font-size: 11px; color: #666; margin-top: 2px; }
+
+        /* Grid Form Layout */
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .form-full { grid-column: span 2; }
+
+        .form-group { display: flex; flex-direction: column; gap: 4px; }
+        .form-label { font-size: 11px; font-weight: bold; color: #444; text-transform: uppercase; }
+        .form-label .req { color: #d00; }
+        .form-input { border: 2px solid #555; background: #fff; padding: 8px 10px; font-size: 12px; color: #333; }
+        .form-select { border: 2px solid #555; background: #fff; padding: 8px 10px; font-size: 12px; color: #333; }
+        .form-textarea { border: 2px solid #555; background: #fff; padding: 8px 10px; font-size: 12px; height: 60px; resize: vertical; }
+
+        /* Interactive Location Picker Map box */
+        .map-picker-box { height: 180px; border: 2px solid #555; background: #eee; margin-top: 6px; }
+
+        /* Footer */
+        .modal-footer { padding: 15px 25px; background: #eee; border-top: 2px solid #333; display: flex; justify-content: flex-end; gap: 12px; }
+        .wf-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            border: 2px solid #222; background: #fff; color: #222; font-weight: bold;
+            font-size: 12px; padding: 8px 20px; text-transform: uppercase; cursor: pointer;
+        }
+
+        .wf-box-crossed {
+            border: 2px solid #555; background-color: #eee; position: relative; overflow: hidden;
+        }
+        .wf-box-crossed::before, .wf-box-crossed::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px)),
+                        linear-gradient(to bottom right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px));
+        }
+
+        @media (max-width: 768px) {
+            .form-grid-2 { grid-template-columns: 1fr; }
+            .form-full { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="modal-container">
+        <!-- MODAL HEADER -->
+        <div class="modal-header">
+            <span class="modal-title">[ FORM TAMBAH / EDIT LOKASI MENARA ]</span>
+            <span style="font-weight: bold; cursor: pointer;">[ X ]</span>
+        </div>
+
+        <!-- MODAL BODY WITH 4 STRUCTURED SECTION CARDS -->
+        <div class="modal-body">
+
+            <!-- SECTION 1: INFORMASI PROVIDER & KONTAK -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon"></div>
+                    <div>
+                        <div class="section-title">1. Informasi Provider & Kontak</div>
+                        <div class="section-subtitle">Detail identitas penyedia menara dan penanggung jawab</div>
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Provider <span class="req">*</span></label>
+                        <div class="form-input">[ Input Text: Contoh PT Mitratel ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Penanggung Jawab</label>
+                        <div class="form-input">[ Input Text: Contoh Ahmad Subagyo ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <div class="form-input">[ Input Email: admin@mitratel.co.id ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">No Telepon</label>
+                        <div class="form-input">[ Input Text: 081234567890 ]</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: LOKASI & KOORDINAT -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon"></div>
+                    <div>
+                        <div class="section-title">2. Lokasi & Koordinat Geografis</div>
+                        <div class="section-subtitle">Alamat wilayah, kecamatan, desa, dan titik koordinat</div>
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group form-full">
+                        <label class="form-label">Alamat Lengkap</label>
+                        <div class="form-textarea">[ Textarea Alamat Lengkap... ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Kecamatan <span class="req">*</span></label>
+                        <div class="form-select">[ Select Options Kecamatan v ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Desa <span class="req">*</span></label>
+                        <div class="form-select">[ Select Options Desa v ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Latitude <span class="req">*</span></label>
+                        <div class="form-input">[ Input Text: -8.064632 ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Longitude <span class="req">*</span></label>
+                        <div class="form-input">[ Input Text: 111.900006 ]</div>
+                    </div>
+                    <div class="form-group form-full">
+                        <label class="form-label">Pin Lokasi di Peta</label>
+                        <div class="wf-box-crossed map-picker-box" title="[ Interactive Location Picker Map Box ]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: SPESIFIKASI MENARA -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon"></div>
+                    <div>
+                        <div class="section-title">3. Spesifikasi Menara</div>
+                        <div class="section-subtitle">Dimensi fisik, kapasitas penyewa, dan tahun konstruksi</div>
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Tinggi (meter)</label>
+                        <div class="form-input">[ Input Number: 42.50 ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Jumlah Penyewa</label>
+                        <div class="form-input">[ Input Number: 3 ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Jumlah Kaki</label>
+                        <div class="form-input">[ Input Number: 4 ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tahun Pembangunan</label>
+                        <div class="form-input">[ Input Number: 2020 ]</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: ADMINISTRASI & SEWA -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-icon"></div>
+                    <div>
+                        <div class="section-title">4. Administrasi & Perizinan Sewa</div>
+                        <div class="section-subtitle">Informasi kepemilikan lahan, survei, dan nomor surat perizinan</div>
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Pemilik Lahan</label>
+                        <div class="form-input">[ Input Text: H. Ahmad ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Masa Sewa</label>
+                        <div class="form-input">[ Input Text: 2020 - 2030 ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tanggal Survei</label>
+                        <div class="form-input">[ Input Date: YYYY-MM-DD ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Lama Sewa Lahan (tahun)</label>
+                        <div class="form-input">[ Input Number: 10 ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tanggal Rekomendasi Surat</label>
+                        <div class="form-input">[ Input Date: YYYY-MM-DD ]</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">No Surat Pengantar</label>
+                        <div class="form-input">[ Input Text: 500/123/2023 ]</div>
+                    </div>
+                    <div class="form-group form-full">
+                        <label class="form-label">No Surat Rekomendasi</label>
+                        <div class="form-input">[ Input Text: 050/456/REK/2023 ]</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MODAL FOOTER -->
+        <div class="modal-footer">
+            <button class="wf-btn">[ BATAL ]</button>
+            <button class="wf-btn" style="background: #222; color: #fff;">[ SIMPAN LOKASI ]</button>
+        </div>
+    </div>
+
+</body>
+</html>

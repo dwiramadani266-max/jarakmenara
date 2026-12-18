@@ -1,0 +1,83 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-07-23T07:09:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "relation",
+  "id": 18928541,
+  "bounds": {
+    "minlat": -7.8526897,
+    "minlon": 112.0060728,
+    "maxlat": -7.8325287,
+    "maxlon": 112.0345019
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Ngronggo",
+    "type": "boundary",
+    "wikidata": "Q14646997",
+    "wikipedia": "id:Ngronggo, Kota, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 18928542,
+  "bounds": {
+    "minlat": -7.8567544,
+    "minlon": 111.9979949,
+    "maxlat": -7.8440850,
+    "maxlon": 112.0176463
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Manisrenggo",
+    "type": "boundary",
+    "wikidata": "Q12496748",
+    "wikipedia": "id:Manisrenggo, Kota, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 18928543,
+  "bounds": {
+    "minlat": -7.8591662,
+    "minlon": 112.0147030,
+    "maxlat": -7.8433182,
+    "maxlon": 112.0297470
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Rejomulyo",
+    "type": "boundary",
+    "wikidata": "Q12508339",
+    "wikipedia": "id:Rejomulyo, Kota, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 19613624,
+  "bounds": {
+    "minlat": -7.9133583,
+    "minlon": 112.1316361,
+    "maxlat": -7.8804807,
+    "maxlon": 112.1752268
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Tempurejo",
+    "type": "boundary",
+    "wikidata": "Q13097896"
+  }
+}
+
+  ]
+}

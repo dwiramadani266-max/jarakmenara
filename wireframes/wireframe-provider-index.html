@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Kelola Data Provider (Fiber Optic)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f5f5f5; color: #333; display: flex; min-height: 100vh; }
+
+        /* Grayscale Skeleton Utilities */
+        .wf-box-crossed {
+            border: 2px solid #555; background-color: #eee; position: relative; overflow: hidden;
+        }
+        .wf-box-crossed::before, .wf-box-crossed::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px)),
+                        linear-gradient(to bottom right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px));
+        }
+        .wf-title-line { height: 14px; background-color: #555; margin-bottom: 6px; border-radius: 2px; }
+        .wf-text-line { height: 10px; background-color: #aaa; margin-bottom: 6px; border-radius: 2px; }
+        .wf-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            border: 2px solid #222; background: #fff; color: #222; font-weight: bold;
+            font-size: 11px; padding: 8px 14px; text-transform: uppercase; cursor: pointer;
+        }
+        .wf-badge { display: inline-block; border: 1px solid #444; background: #e0e0e0; font-size: 10px; font-weight: bold; padding: 3px 6px; border-radius: 4px; }
+
+        /* Sidebar & Layout */
+        .sidebar { width: 250px; background: #222; color: #fff; border-right: 2px solid #333; display: flex; flex-direction: column; flex-shrink: 0; }
+        .sidebar-header { padding: 20px; border-bottom: 2px solid #444; display: flex; align-items: center; gap: 10px; }
+        .sidebar-menu { list-style: none; padding: 15px 0; flex: 1; }
+        .menu-item { padding: 12px 20px; font-size: 13px; font-weight: bold; border-left: 4px solid transparent; display: flex; align-items: center; gap: 10px; color: #ccc; }
+        .menu-item.active { background: #333; color: #fff; border-left-color: #fff; }
+
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow-x: hidden; }
+        .top-navbar { height: 60px; background: #fff; border-bottom: 2px solid #333; padding: 0 25px; display: flex; justify-content: space-between; align-items: center; }
+
+        .content-body { padding: 25px; display: flex; flex-direction: column; gap: 20px; }
+
+        /* Action & Filter Header */
+        .card-custom { border: 2px solid #333; background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .action-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #eee; padding-bottom: 12px; }
+
+        .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .search-input { border: 2px solid #555; padding: 6px 12px; width: 260px; font-size: 12px; }
+        .select-filter { border: 2px solid #555; padding: 6px 12px; font-size: 12px; }
+
+        /* Table Responsive */
+        .table-responsive { overflow-x: auto; max-width: 100%; border: 1px solid #ccc; }
+        .wf-table { width: 100%; border-collapse: collapse; font-size: 11px; white-space: nowrap; }
+        .wf-table th, .wf-table td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; }
+        .wf-table th { background: #eee; font-weight: bold; text-transform: uppercase; }
+
+        .action-icon-btn { display: inline-block; border: 1px solid #333; padding: 2px 6px; font-weight: bold; font-size: 10px; background: #fff; margin-right: 2px; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="wf-box-crossed" style="width: 28px; height: 28px;"></div>
+            <div>
+                <div class="wf-title-line" style="width: 100px; background: #fff; height: 12px;"></div>
+                <div class="wf-text-line" style="width: 60px; background: #888; height: 6px;"></div>
+            </div>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="menu-item">[ Dashboard ]</li>
+            <li class="menu-item">[ Kelola Lokasi Menara ]</li>
+            <li class="menu-item active">[ Data Provider (FO) ]</li>
+            <li class="menu-item">[ Data Tiang FO ]</li>
+            <li class="menu-item">[ Map Fiber Optik ]</li>
+            <li class="menu-item">[ Manajemen Akun ]</li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+        <header class="top-navbar">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="wf-box-crossed" style="width: 20px; height: 20px;"></div>
+                <div class="wf-title-line" style="width: 180px; height: 16px; margin: 0;"></div>
+            </div>
+            <span style="font-weight: bold; font-size: 12px;">[ Admin Profil ]</span>
+        </header>
+
+        <div class="content-body">
+
+            <!-- MAIN CARD: DATA PROVIDER / FIBER OPTIC -->
+            <div class="card-custom">
+                <!-- Top Actions -->
+                <div class="action-bar">
+                    <div style="font-weight: bold; font-size: 14px;">[ DATA JARINGAN PROVIDER FIBER OPTIK ]</div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="wf-btn" style="background: #222; color: #fff;">[ + TAMBAH PROVIDER ]</button>
+                        <button class="wf-btn">[ TEMPLATE EXCEL ]</button>
+                        <button class="wf-btn">[ EXPORT EXCEL ]</button>
+                        <button class="wf-btn" style="border-color: #888; color: #666;">[ HAPUS TERPILIH ]</button>
+                    </div>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="filter-bar">
+                    <input type="text" class="search-input" placeholder="[ Cari Site ID, Badan Usaha, Jalur... ]">
+                    <select class="select-filter">
+                        <option>[ Semua Tipe Jaringan v ]</option>
+                        <option>Udara</option>
+                        <option>Ducting</option>
+                    </select>
+                    <button class="wf-btn">[ FILTER ]</button>
+                    <span style="font-size: 11px; color: #666; margin-left: auto;">[ Menampilkan 1 - 15 dari 84 data ]</span>
+                </div>
+
+                <!-- Table 19 Columns -->
+                <div class="table-responsive">
+                    <table class="wf-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox"></th>
+                                <th>No</th>
+                                <th>Site ID</th>
+                                <th>Badan Usaha / Provider</th>
+                                <th>Alamat Perusahaan</th>
+                                <th>Penanggung Jawab</th>
+                                <th>No Telepon</th>
+                                <th>Email</th>
+                                <th>Lat Awal</th>
+                                <th>Lng Awal</th>
+                                <th>Lat Akhir</th>
+                                <th>Lng Akhir</th>
+                                <th>Alamat Jalur</th>
+                                <th>Bentang (m)</th>
+                                <th>Jumlah Tiang</th>
+                                <th>Tipe Jaringan</th>
+                                <th>Jumlah Core</th>
+                                <th>Diameter (mm)</th>
+                                <th>Warna Tiang</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>1</td>
+                                <td>SITE-FO-001</td>
+                                <td>PT Telkom Indonesia</td>
+                                <td>Jl. Sudirman No 10 Tulungagung</td>
+                                <td>Hadi Subroto</td>
+                                <td>081122334455</td>
+                                <td>fo@telkom.co.id</td>
+                                <td>-8.064000</td>
+                                <td>111.900000</td>
+                                <td>-8.070000</td>
+                                <td>111.910000</td>
+                                <td>Jl. Kedungwaru - Ngantru</td>
+                                <td>1,200.00</td>
+                                <td>30</td>
+                                <td><span class="wf-badge">[ UDARA ]</span></td>
+                                <td>48 Core</td>
+                                <td>12.5 mm</td>
+                                <td>Hitam / Merah</td>
+                                <td>
+                                    <span class="action-icon-btn">[ Li ]</span>
+                                    <span class="action-icon-btn">[ Ed ]</span>
+                                    <span class="action-icon-btn">[ Ha ]</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>2</td>
+                                <td>SITE-FO-002</td>
+                                <td>PT Indosat Ooredoo</td>
+                                <td>Jl. Supriyadi No 5 Tulungagung</td>
+                                <td>Dian Rahma</td>
+                                <td>081555666777</td>
+                                <td>fo@indosat.com</td>
+                                <td>-8.058000</td>
+                                <td>111.895000</td>
+                                <td>-8.062000</td>
+                                <td>111.899000</td>
+                                <td>Jl. Boyolangu Utama</td>
+                                <td>850.00</td>
+                                <td>22</td>
+                                <td><span class="wf-badge" style="background: #ccc;">[ DUCTING ]</span></td>
+                                <td>24 Core</td>
+                                <td>10.0 mm</td>
+                                <td>Kuning</td>
+                                <td>
+                                    <span class="action-icon-btn">[ Li ]</span>
+                                    <span class="action-icon-btn">[ Ed ]</span>
+                                    <span class="action-icon-btn">[ Ha ]</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

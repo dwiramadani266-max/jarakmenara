@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Halaman Login Admin</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f5f5f5; color: #333; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+
+        /* Split Screen Container */
+        .login-card { max-width: 900px; width: 100%; min-height: 520px; background: #fff; border: 2px solid #333; display: grid; grid-template-columns: 1fr 1fr; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+
+        /* Left Panel - Branding */
+        .left-panel { background: #222; color: #fff; padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-right: 2px solid #333; position: relative; }
+        .wf-box-crossed { border: 2px solid #aaa; background: #444; position: relative; overflow: hidden; }
+        .wf-box-crossed::before, .wf-box-crossed::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px)),
+                        linear-gradient(to bottom right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px));
+        }
+
+        .wf-badge { display: inline-block; border: 1px solid #aaa; background: #444; color: #fff; font-size: 11px; font-weight: bold; padding: 4px 12px; border-radius: 12px; text-transform: uppercase; margin-bottom: 20px; }
+
+        /* Right Panel - Form */
+        .right-panel { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .form-title { font-size: 20px; font-weight: bold; margin-bottom: 6px; color: #111; }
+        .form-subtitle { font-size: 12px; color: #666; margin-bottom: 25px; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-label { font-size: 11px; font-weight: bold; color: #444; text-transform: uppercase; margin-bottom: 6px; display: block; }
+        .input-box { width: 100%; border: 2px solid #555; background: #fafafa; padding: 10px 12px; font-size: 13px; color: #333; display: flex; justify-content: space-between; align-items: center; }
+
+        /* Captcha Component Box */
+        .captcha-wrapper { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+        .captcha-img-box { flex: 1; height: 42px; border: 2px solid #555; background: #eee; display: flex; align-items: center; justify-content: center; font-family: monospace; font-weight: bold; letter-spacing: 4px; font-size: 16px; }
+        .captcha-btn { width: 42px; height: 42px; border: 2px solid #555; background: #fff; font-weight: bold; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+        .flex-between { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 20px; }
+        .remember-checkbox { display: flex; align-items: center; gap: 6px; }
+
+        .wf-btn-submit { width: 100%; border: 2px solid #111; background: #222; color: #fff; font-weight: bold; font-size: 14px; padding: 12px; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            .login-card { grid-template-columns: 1fr; }
+            .left-panel { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <!-- LEFT BRANDING PANEL -->
+        <div class="left-panel">
+            <div class="wf-box-crossed" style="width: 70px; height: 70px; border-radius: 8px; margin-bottom: 20px;" title="[ Logo Diskominfo ]"></div>
+            <span class="wf-badge">[ PANEL ADMINISTRATOR ]</span>
+            <div style="width: 80%; height: 18px; background: #fff; margin-bottom: 8px;"></div>
+            <div style="width: 60%; height: 18px; background: #fff; margin-bottom: 15px;"></div>
+            <div style="width: 70%; height: 8px; background: #888; margin-bottom: 6px;"></div>
+            <div style="width: 50%; height: 8px; background: #888;"></div>
+            
+            <div class="wf-box-crossed" style="width: 120px; height: 120px; position: absolute; bottom: -20px; right: -20px; opacity: 0.15;" title="[ Decorative Tower Watermark ]"></div>
+        </div>
+
+        <!-- RIGHT FORM PANEL -->
+        <div class="right-panel">
+            <h2 class="form-title">Masuk ke Akun Anda</h2>
+            <p class="form-subtitle">Gunakan kredensial administrator untuk mengakses panel.</p>
+
+            <form action="#" onsubmit="return false;">
+                <!-- Field Email -->
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <div class="input-box">
+                        <span>[ admin@diskominfo.go.id ]</span>
+                        <span style="font-size: 11px; color: #888;">[ Icon Email ]</span>
+                    </div>
+                </div>
+
+                <!-- Field Password -->
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="input-box">
+                        <span>[ •••••••• ]</span>
+                        <span style="font-size: 11px; color: #888;">[ Eye Toggle ]</span>
+                    </div>
+                </div>
+
+                <!-- Field CAPTCHA -->
+                <div class="form-group">
+                    <label class="form-label">Kode CAPTCHA</label>
+                    <div class="captcha-wrapper">
+                        <div class="captcha-img-box" title="[ Kode Captcha Flat Image ]">X 9 K 4 A</div>
+                        <div class="captcha-btn" title="[ Refresh Captcha Button ]">[ R ]</div>
+                    </div>
+                    <div class="input-box">
+                        <span style="color: #999;">[ Masukkan kode di atas ]</span>
+                    </div>
+                </div>
+
+                <!-- Remember Me & Lupa Password -->
+                <div class="flex-between">
+                    <label class="remember-checkbox">
+                        <input type="checkbox">
+                        <span>Ingat saya</span>
+                    </label>
+                    <a href="#" style="color: #333; font-weight: bold; text-decoration: none;">Lupa password?</a>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="button" class="wf-btn-submit">[ MASUK ]</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 25px; font-size: 12px;">
+                <a href="#" style="color: #666; text-decoration: none; font-weight: 600;">← Kembali ke Beranda</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-07-23T07:10:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "relation",
+  "id": 9676368,
+  "tags": {
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Trenggalek",
+    "name:ar": "ترنقاليك",
+    "official_name": "Kabupaten Trenggalek",
+    "type": "boundary",
+    "wikidata": "Q11139",
+    "wikipedia": "id:Kabupaten Trenggalek"
+  }
+},
+{
+  "type": "relation",
+  "id": 9676369,
+  "tags": {
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Tulungagung",
+    "name:ar": "تولوناقونق",
+    "official_name": "Kabupaten Tulungagung",
+    "type": "boundary",
+    "wikidata": "Q11143",
+    "wikipedia": "id:Kabupaten Tulungagung"
+  }
+},
+{
+  "type": "relation",
+  "id": 9676374,
+  "tags": {
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Kabupaten Kediri",
+    "name:ar": "كيديري",
+    "name:en": "Kediri Regency",
+    "official_name": "Kabupaten Kediri",
+    "type": "boundary",
+    "wikidata": "Q11084",
+    "wikipedia": "id:Kabupaten Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 9676375,
+  "tags": {
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Kota Kediri",
+    "name:ar": "كيديري",
+    "name:en": "Kediri City",
+    "official_name": "Kota Kediri",
+    "type": "boundary",
+    "wikidata": "Q11443",
+    "wikipedia": "id:Kota Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 9676376,
+  "tags": {
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Blitar",
+    "name:ar": "بليتار",
+    "name:zh-Hant": "勿里達",
+    "official_name": "Kota Blitar",
+    "type": "boundary",
+    "wikidata": "Q11441",
+    "wikipedia": "id:Kota Blitar"
+  }
+},
+{
+  "type": "relation",
+  "id": 9676377,
+  "tags": {
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Blitar",
+    "name:ar": "بليتار",
+    "official_name": "Kabupaten Blitar",
+    "type": "boundary",
+    "wikidata": "Q11069",
+    "wikipedia": "id:Kabupaten Blitar"
+  }
+},
+{
+  "type": "relation",
+  "id": 9676653,
+  "tags": {
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Ponorogo",
+    "name:ar": "بونوروقو",
+    "name:jv": "ꦥꦤꦫꦒ",
+    "name:uk": "Понороґо",
+    "official_name": "Kabupaten Ponorogo",
+    "type": "boundary",
+    "wikidata": "Q11118",
+    "wikipedia": "id:Kabupaten Ponorogo"
+  }
+},
+{
+  "type": "relation",
+  "id": 15591846,
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Kota",
+    "type": "boundary",
+    "wikidata": "Q12252312",
+    "wikipedia": "id:Kota, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 15591847,
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Pesantren",
+    "type": "boundary",
+    "wikidata": "Q12252314",
+    "wikipedia": "id:Pesantren, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 16836732,
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Semen",
+    "type": "boundary",
+    "wikidata": "Q7887443",
+    "wikipedia": "id:Semen, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 16836733,
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Mojo",
+    "type": "boundary",
+    "wikidata": "Q7886734",
+    "wikipedia": "id:Mojo, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 18928541,
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Ngronggo",
+    "type": "boundary",
+    "wikidata": "Q14646997",
+    "wikipedia": "id:Ngronggo, Kota, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 18928542,
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Manisrenggo",
+    "type": "boundary",
+    "wikidata": "Q12496748",
+    "wikipedia": "id:Manisrenggo, Kota, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 18928543,
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Rejomulyo",
+    "type": "boundary",
+    "wikidata": "Q12508339",
+    "wikipedia": "id:Rejomulyo, Kota, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 19613624,
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Tempurejo",
+    "type": "boundary",
+    "wikidata": "Q13097896"
+  }
+},
+{
+  "type": "relation",
+  "id": 19613625,
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Plosoklaten",
+    "type": "boundary",
+    "wikidata": "Q7887201"
+  }
+},
+{
+  "type": "relation",
+  "id": 19613669,
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Gurah",
+    "type": "boundary",
+    "wikidata": "Q7886467"
+  }
+},
+{
+  "type": "relation",
+  "id": 19621557,
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Wates",
+    "type": "boundary",
+    "wikidata": "Q7887524"
+  }
+},
+{
+  "type": "relation",
+  "id": 19621663,
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Ngancar",
+    "type": "boundary",
+    "wikidata": "Q7886794"
+  }
+}
+
+  ]
+}

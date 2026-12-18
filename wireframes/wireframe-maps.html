@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Halaman Peta GIS Publik</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f5f5f5; color: #333; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+
+        /* Grayscale Skeleton Utilities */
+        .wf-box-crossed {
+            border: 2px solid #555; background-color: #eee; position: relative; overflow: hidden;
+        }
+        .wf-box-crossed::before, .wf-box-crossed::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px)),
+                        linear-gradient(to bottom right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px));
+        }
+        .wf-title-line { height: 14px; background-color: #555; margin-bottom: 6px; border-radius: 2px; }
+        .wf-text-line { height: 10px; background-color: #aaa; margin-bottom: 6px; border-radius: 2px; }
+        .wf-text-line.short { width: 40%; }
+        .wf-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            border: 2px solid #222; background: #fff; color: #222; font-weight: bold;
+            font-size: 11px; padding: 8px 14px; text-transform: uppercase;
+        }
+        .wf-badge {
+            display: inline-block; border: 1px solid #444; background: #e0e0e0;
+            font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+        }
+        .wf-input {
+            width: 100%; border: 2px solid #555; background: #fff; padding: 8px 10px; font-size: 12px; color: #666;
+        }
+
+        /* Navbar Header */
+        .header-nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 25px; border-bottom: 2px solid #333; background: #fff; height: 60px; }
+        .nav-logo { display: flex; align-items: center; gap: 10px; }
+        .nav-menu { display: flex; gap: 15px; align-items: center; }
+
+        /* Main GIS Container */
+        .gis-container { display: flex; height: calc(100vh - 60px); width: 100%; position: relative; }
+        
+        /* Map Area */
+        .map-area { flex: 1; height: 100%; position: relative; }
+        
+        /* Floating Map Controls */
+        .map-controls-top {
+            position: absolute; top: 15px; left: 15px; z-index: 10; display: flex; gap: 10px; flex-wrap: wrap; background: rgba(255,255,255,0.9); padding: 10px; border: 2px solid #333;
+        }
+        .control-item { min-width: 130px; }
+
+        /* Detail Panel Sidebar */
+        .detail-sidebar { width: 380px; background: #fff; border-left: 2px solid #333; display: flex; flex-direction: column; height: 100%; }
+        .sidebar-header { padding: 15px; background: #222; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-body { padding: 15px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 15px; }
+
+        .card-box { border: 2px solid #444; padding: 12px; background: #fafafa; }
+        .card-title { font-size: 11px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 6px; margin-bottom: 10px; text-transform: uppercase; }
+
+        /* Grid Form Inputs */
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+        @media (max-width: 900px) {
+            .gis-container { flex-direction: column; }
+            .detail-sidebar { width: 100%; height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER NAVBAR -->
+    <header class="header-nav">
+        <div class="nav-logo">
+            <div class="wf-box-crossed" style="width: 32px; height: 32px;"></div>
+            <div>
+                <div class="wf-title-line" style="width: 160px; height: 12px; margin-bottom: 2px;"></div>
+                <div class="wf-text-line short" style="height: 6px;"></div>
+            </div>
+        </div>
+        <div class="nav-menu">
+            <span class="wf-badge">[ PETA GIS INTERAKTIF ]</span>
+            <a href="#" class="wf-btn" style="padding: 4px 10px;">[ Kembali ]</a>
+        </div>
+    </header>
+
+    <!-- MAIN GIS MAP + SIDEBAR -->
+    <div class="gis-container">
+        <!-- MAP CANVAS AREA -->
+        <div class="map-area">
+            <!-- Crossed background representing Leaflet Map Canvas -->
+            <div class="wf-box-crossed" style="width: 100%; height: 100%;" title="[ Canvas Leaflet.js Interactive Map ]"></div>
+
+            <!-- Floating Controls -->
+            <div class="map-controls-top">
+                <div class="control-item">
+                    <span class="wf-badge" style="margin-bottom: 4px; display: block;">[ Layer Toggle ]</span>
+                    <div class="wf-input" style="padding: 4px;">[ Select Layer: Menara / FO ]</div>
+                </div>
+                <div class="control-item">
+                    <span class="wf-badge" style="margin-bottom: 4px; display: block;">[ Filter Kecamatan ]</span>
+                    <div class="wf-input" style="padding: 4px;">[ Semua Kecamatan v ]</div>
+                </div>
+                <div class="control-item">
+                    <span class="wf-badge" style="margin-bottom: 4px; display: block;">[ Filter Desa ]</span>
+                    <div class="wf-input" style="padding: 4px;">[ Semua Desa v ]</div>
+                </div>
+                <div class="control-item" style="min-width: 180px;">
+                    <span class="wf-badge" style="margin-bottom: 4px; display: block;">[ Search ]</span>
+                    <div class="wf-input" style="padding: 4px;">[ Cari Lokasi / Site ID... ]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DETAIL SIDEBAR PANEL -->
+        <div class="detail-sidebar">
+            <div class="sidebar-header">
+                <div>
+                    <div class="wf-title-line" style="width: 120px; background: #fff; height: 14px; margin-bottom: 4px;"></div>
+                    <div class="wf-text-line" style="width: 160px; background: #888; height: 8px;"></div>
+                </div>
+                <span class="wf-badge" style="background: #444; color: #fff; border-color: #666;">[ PANEL ]</span>
+            </div>
+
+            <div class="sidebar-body">
+                <!-- Manual Coordinate Search Box -->
+                <div class="card-box">
+                    <div class="card-title">[ CARI KOORDINAT MANUAL ]</div>
+                    <div class="form-row">
+                        <div>
+                            <span class="wf-text-line short"></span>
+                            <div class="wf-input">[ Latitude ]</div>
+                        </div>
+                        <div>
+                            <span class="wf-text-line short"></span>
+                            <div class="wf-input">[ Longitude ]</div>
+                        </div>
+                    </div>
+                    <button class="wf-btn" style="width: 100%; text-align: center;">[ HITUNG JARAK MENARA ]</button>
+                </div>
+
+                <!-- Distance Calculation Result -->
+                <div class="card-box">
+                    <div class="card-title">[ RINGKASAN HASIL JARAK ]</div>
+                    <div class="wf-title-line" style="width: 50%; height: 20px; margin: 10px 0;"></div>
+                    <div class="wf-text-line"></div>
+                    <div class="wf-badge" style="margin-top: 5px;">[ Zona Safe / Warning ]</div>
+                </div>
+
+                <!-- Nearest Tower Detail Card -->
+                <div class="card-box" style="flex: 1;">
+                    <div class="card-title">[ DETAIL MENARA TERDEKAT ]</div>
+                    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+                        <div>
+                            <span class="wf-text-line short"></span>
+                            <div class="wf-title-line" style="width: 70%;"></div>
+                        </div>
+                        <div>
+                            <span class="wf-text-line short"></span>
+                            <div class="wf-text-line medium"></div>
+                        </div>
+                        <div>
+                            <span class="wf-text-line short"></span>
+                            <div class="wf-text-line short"></div>
+                        </div>
+                        <div>
+                            <span class="wf-text-line short"></span>
+                            <div class="wf-text-line short"></div>
+                        </div>
+                    </div>
+                    <button class="wf-btn" style="width: 100%; margin-top: 15px;">[ DETAIL SELENGKAPNYA ]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

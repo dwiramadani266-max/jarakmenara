@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+use Maatwebsite\Excel\Imports\HeadingRowFormatter;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        // Menonaktifkan formatter default agar header Excel bisa huruf kapital atau campuran
+        HeadingRowFormatter::default('none');
+        \Illuminate\Pagination\Paginator::useBootstrapFive();
+    }
+}

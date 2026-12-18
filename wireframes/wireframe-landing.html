@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Landing Page (Publik)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f5f5f5; color: #333; line-height: 1.5; padding: 10px; }
+
+        .wireframe-container { max-width: 1200px; margin: 0 auto; background: #fff; border: 2px solid #333; min-height: 100vh; display: flex; flex-direction: column; }
+        
+        /* Grayscale Skeleton Utilities */
+        .wf-box { border: 2px solid #555; background-color: #fafafa; position: relative; }
+        .wf-box-crossed {
+            border: 2px solid #555; background-color: #eee; position: relative; overflow: hidden;
+        }
+        .wf-box-crossed::before, .wf-box-crossed::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px)),
+                        linear-gradient(to bottom right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px));
+        }
+        .wf-title-line { height: 16px; background-color: #555; margin-bottom: 8px; border-radius: 2px; }
+        .wf-text-line { height: 10px; background-color: #aaa; margin-bottom: 6px; border-radius: 2px; }
+        .wf-text-line.short { width: 40%; }
+        .wf-text-line.medium { width: 70%; }
+        .wf-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            border: 2px solid #222; background: #fff; color: #222; font-weight: bold;
+            font-size: 13px; padding: 10px 20px; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .wf-badge {
+            display: inline-block; border: 1px solid #444; background: #e0e0e0;
+            font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 12px; text-transform: uppercase;
+        }
+        .wf-label { font-size: 11px; font-weight: bold; color: #666; text-transform: uppercase; margin-bottom: 4px; display: block; }
+        
+        /* Header / Navbar */
+        .header-nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; border-bottom: 2px solid #333; background: #fff; }
+        .nav-logo { display: flex; align-items: center; gap: 12px; }
+        .logo-placeholder { width: 40px; height: 40px; }
+        .nav-menu { display: flex; gap: 20px; align-items: center; }
+        .nav-item { font-weight: 600; font-size: 14px; color: #333; text-decoration: none; border-bottom: 2px solid transparent; }
+        .nav-item.active { border-bottom-color: #222; }
+
+        /* Hero Section */
+        .hero-section { position: relative; padding: 40px 30px; text-align: center; border-bottom: 2px solid #333; background: #e9e9e9; }
+        .hero-slideshow-box { height: 260px; margin-bottom: 20px; }
+        .hero-content { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .hero-buttons { display: flex; gap: 15px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+        .slide-dots { display: flex; gap: 8px; justify-content: center; margin-top: 15px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #333; background: #fff; }
+        .dot.active { background: #333; width: 24px; border-radius: 6px; }
+
+        /* Ticker Bar */
+        .ticker-bar { border: 2px solid #333; background: #333; color: #fff; padding: 8px 15px; font-size: 12px; font-family: monospace; overflow: hidden; white-space: nowrap; margin-top: 20px; }
+
+        /* About Section */
+        .section-about { padding: 40px 30px; text-align: center; border-bottom: 2px solid #333; }
+        .about-container { max-width: 700px; margin: 0 auto; }
+
+        /* Stats Band */
+        .stats-band { margin: 30px auto; padding: 25px; border: 2px solid #333; background: #e0e0e0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center; }
+        .stat-item { background: #fff; border: 2px solid #444; padding: 20px 15px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .stat-number { font-size: 32px; font-weight: 900; line-height: 1; margin: 5px 0; }
+
+        /* Map Callout Section */
+        .map-callout { padding: 40px 30px; text-align: center; border-bottom: 2px solid #333; background: #fafafa; }
+        .pill-badges { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+
+        /* Footer */
+        .footer { background: #222; color: #fff; padding: 30px; margin-top: auto; }
+        .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .footer-box { border: 1px dashed #aaa; padding: 15px; }
+        .footer-map-box { height: 140px; margin-top: 10px; }
+        .copyright { text-align: center; border-top: 1px solid #555; margin-top: 25px; padding-top: 15px; font-size: 11px; color: #ccc; }
+
+        @media (max-width: 768px) {
+            .stats-band { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wireframe-container">
+        <!-- HEADER NAVBAR -->
+        <header class="header-nav">
+            <div class="nav-logo">
+                <div class="wf-box-crossed logo-placeholder" title="[Logo Kab. Tulungagung]"></div>
+                <div>
+                    <div class="wf-title-line" style="width: 180px; height: 12px; margin-bottom: 4px;"></div>
+                    <div class="wf-text-line short" style="height: 8px;"></div>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">[ Beranda ]</a>
+                <a href="#" class="nav-item">[ Peta GIS ]</a>
+                <a href="#" class="wf-btn" style="padding: 6px 14px; font-size: 11px;">[ Login Admin ]</a>
+            </nav>
+        </header>
+
+        <!-- HERO SECTION WITH SLIDESHOW & TICKER -->
+        <section class="hero-section">
+            <div class="wf-box-crossed hero-slideshow-box" title="[ Hero Slideshow / Background Banner Foto Menara ]"></div>
+            
+            <div class="hero-content">
+                <span class="wf-badge">[ Header Sistem ]</span>
+                <div class="wf-title-line" style="width: 80%; height: 22px;"></div>
+                <div class="wf-title-line" style="width: 60%; height: 26px;"></div>
+                <div class="wf-text-line medium" style="margin-top: 10px;"></div>
+                <div class="wf-text-line" style="width: 50%;"></div>
+
+                <div class="hero-buttons">
+                    <a href="#" class="wf-btn" style="background: #222; color: #fff;">[ Jelajahi Peta GIS ]</a>
+                    <a href="#" class="wf-btn">[ Pelajari Lebih Lanjut ]</a>
+                </div>
+
+                <div class="slide-dots">
+                    <div class="dot active"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+
+            <!-- TICKER BAR -->
+            <div class="ticker-bar">
+                >>> [ RUNNING TEXT TICKER: Selamat Datang di Sistem Informasi Menara Telekomunikasi Kab. Tulungagung ] <<<
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="section-about">
+            <div class="about-container">
+                <span class="wf-badge" style="margin-bottom: 12px;">[ TENTANG KAMI ]</span>
+                <div class="wf-title-line" style="width: 70%; margin: 0 auto 15px auto; height: 20px;"></div>
+                <div style="width: 60px; height: 4px; background: #333; margin: 0 auto 20px auto;"></div>
+                <div class="wf-text-line"></div>
+                <div class="wf-text-line"></div>
+                <div class="wf-text-line short" style="margin: 0 auto;"></div>
+            </div>
+
+            <!-- STATS BAND -->
+            <div class="stats-band">
+                <div class="stat-item">
+                    <div class="wf-box-crossed" style="width: 48px; height: 48px; border-radius: 50%;"></div>
+                    <div class="wf-title-line" style="width: 120px; height: 14px;"></div>
+                    <div class="wf-text-line short"></div>
+                </div>
+                <div class="stat-item">
+                    <div class="wf-box-crossed" style="width: 48px; height: 48px; border-radius: 50%;"></div>
+                    <div class="stat-number">235</div>
+                    <div class="wf-label">TOTAL MENARA TERDATA</div>
+                    <div class="wf-badge">[ 12 Perusahaan ]</div>
+                </div>
+                <div class="stat-item">
+                    <div class="wf-box-crossed" style="width: 48px; height: 48px; border-radius: 50%;"></div>
+                    <div class="stat-number">1,420</div>
+                    <div class="wf-label">TOTAL TIANG FIBER OPTIK</div>
+                    <div class="wf-badge">[ 8 Perusahaan ]</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAP CALLOUT SECTION -->
+        <section class="map-callout">
+            <span class="wf-badge">[ PETA GEOGRAFIS INTERAKTIF ]</span>
+            <div class="wf-title-line" style="width: 60%; margin: 15px auto; height: 22px;"></div>
+            <div class="wf-text-line medium" style="margin: 0 auto 20px auto;"></div>
+
+            <div class="pill-badges">
+                <span class="wf-badge">[ Pemetaan Real-time ]</span>
+                <span class="wf-badge">[ Infrastruktur Terintegrasi ]</span>
+                <span class="wf-badge">[ Kabupaten Tulungagung ]</span>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-box">
+                    <div class="wf-title-line" style="width: 100px; background: #fff; margin-bottom: 15px;"></div>
+                    <div class="wf-text-line" style="background: #888;"></div>
+                    <div class="wf-text-line medium" style="background: #888;"></div>
+                    <div class="wf-text-line short" style="background: #888;"></div>
+                    <div style="display: flex; gap: 8px; margin-top: 15px;">
+                        <div class="wf-box-crossed" style="width: 30px; height: 30px; border-radius: 50%;"></div>
+                        <div class="wf-box-crossed" style="width: 30px; height: 30px; border-radius: 50%;"></div>
+                        <div class="wf-box-crossed" style="width: 30px; height: 30px; border-radius: 50%;"></div>
+                    </div>
+                </div>
+                <div class="footer-box">
+                    <div class="wf-title-line" style="width: 120px; background: #fff; margin-bottom: 15px;"></div>
+                    <div class="wf-box-crossed footer-map-box" title="[ Embed Google Maps Diskominfo ]"></div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 DISKOMINFO Kabupaten Tulungagung. All rights reserved.
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>

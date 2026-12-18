@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Kelola Akun Admin & Form Tambah Admin</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f5f5f5; color: #333; line-height: 1.5; padding: 20px; }
+
+        .wireframe-container { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 30px; }
+
+        /* Grayscale Skeleton Utilities */
+        .wf-box-crossed {
+            border: 2px solid #555; background-color: #eee; position: relative; overflow: hidden;
+        }
+        .wf-box-crossed::before, .wf-box-crossed::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px)),
+                        linear-gradient(to bottom right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px));
+        }
+        .wf-title-line { height: 14px; background-color: #555; margin-bottom: 6px; border-radius: 2px; }
+        .wf-text-line { height: 10px; background-color: #aaa; margin-bottom: 6px; border-radius: 2px; }
+        .wf-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            border: 2px solid #222; background: #fff; color: #222; font-weight: bold;
+            font-size: 11px; padding: 8px 14px; text-transform: uppercase; cursor: pointer;
+        }
+        .wf-badge { display: inline-block; border: 1px solid #444; background: #e0e0e0; font-size: 10px; font-weight: bold; padding: 3px 6px; border-radius: 4px; }
+
+        .section-box { border: 2px solid #333; background: #fff; padding: 25px; }
+
+        .header-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ddd; padding-bottom: 15px; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+
+        /* Table */
+        .wf-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .wf-table th, .wf-table td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        .wf-table th { background: #eee; font-weight: bold; text-transform: uppercase; }
+
+        .avatar-circle { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #333; background: #ddd; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; }
+
+        /* Form Card */
+        .form-group { margin-bottom: 18px; }
+        .form-label { font-size: 11px; font-weight: bold; color: #444; text-transform: uppercase; margin-bottom: 6px; display: block; }
+        .form-input { width: 100%; border: 2px solid #555; background: #fff; padding: 8px 12px; font-size: 12px; color: #333; }
+
+        .password-rules-box { border: 2px dashed #666; background: #fafafa; padding: 15px; margin-top: 10px; }
+        .rule-item { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #555; margin-bottom: 4px; }
+        .rule-dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid #333; background: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="wireframe-container">
+
+        <!-- PART 1: WIREFRAME DAFTAR ADMIN (INDEX) -->
+        <div class="section-box">
+            <div class="header-bar">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="wf-box-crossed" style="width: 36px; height: 36px; border-radius: 6px;"></div>
+                    <div>
+                        <div class="wf-title-line" style="width: 160px; height: 18px; margin: 0;"></div>
+                        <div class="wf-text-line" style="width: 240px; margin-top: 4px;"></div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="wf-btn">[ KEMBALI ]</button>
+                    <button class="wf-btn" style="background: #222; color: #fff;">[ + TAMBAH ADMIN ]</button>
+                </div>
+            </div>
+
+            <!-- TABLE ADMIN USERS -->
+            <table class="wf-table">
+                <thead>
+                    <tr>
+                        <th>NAMA ADMINISTRATOR</th>
+                        <th>EMAIL</th>
+                        <th>TANGGAL DIBUAT</th>
+                        <th style="text-align: right;">AKSI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="avatar-circle">A</div>
+                                <strong style="color: #111;">Admin Diskominfo</strong>
+                            </div>
+                        </td>
+                        <td>admin@diskominfo.go.id</td>
+                        <td>15-08-2025</td>
+                        <td style="text-align: right;">
+                            <button class="wf-btn" style="padding: 3px 8px; font-size: 10px;">[ Edit ]</button>
+                            <button class="wf-btn" style="padding: 3px 8px; font-size: 10px; border-color: #888; color: #888;" disabled>[ Hapus ]</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="avatar-circle">B</div>
+                                <strong style="color: #111;">Budi Operator</strong>
+                            </div>
+                        </td>
+                        <td>budi@diskominfo.go.id</td>
+                        <td>22-01-2026</td>
+                        <td style="text-align: right;">
+                            <button class="wf-btn" style="padding: 3px 8px; font-size: 10px;">[ Edit ]</button>
+                            <button class="wf-btn" style="padding: 3px 8px; font-size: 10px;">[ Hapus ]</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PART 2: WIREFRAME FORM TAMBAH ADMIN BARU (CREATE) -->
+        <div class="section-box">
+            <div class="header-bar" style="background: #eee; padding: 15px; margin: -25px -25px 20px -25px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="wf-box-crossed" style="width: 24px; height: 24px;"></div>
+                    <span style="font-weight: bold; font-size: 14px;">[ FORM TAMBAH ADMIN BARU ]</span>
+                </div>
+                <button class="wf-btn" style="padding: 4px 10px;">[ KEMBALI KE DAFTAR ]</button>
+            </div>
+
+            <form action="#" onsubmit="return false;">
+                <!-- Field Nama Lengkap -->
+                <div class="form-group">
+                    <label class="form-label">Nama Lengkap <span style="color:#d00;">*</span></label>
+                    <div class="form-input">[ Input Text: Masukkan nama lengkap ]</div>
+                </div>
+
+                <!-- Field Email -->
+                <div class="form-group">
+                    <label class="form-label">Email <span style="color:#d00;">*</span></label>
+                    <div class="form-input">[ Input Email: contoh@domain.com ]</div>
+                </div>
+
+                <!-- Field Password -->
+                <div class="form-group">
+                    <label class="form-label">Password <span style="color:#d00;">*</span></label>
+                    <div class="form-input" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>[ Input Password: Buat password baru ]</span>
+                        <span style="font-size: 10px; font-weight: bold;">[ Eye Toggle ]</span>
+                    </div>
+
+                    <!-- Syarat Keamanan Password Box -->
+                    <div class="password-rules-box">
+                        <div style="font-size: 10px; font-weight: bold; text-transform: uppercase; margin-bottom: 8px; color: #333;">[ SYARAT KEAMANAN PASSWORD ]</div>
+                        <div class="rule-item">
+                            <div class="rule-dot"></div>
+                            <span>Minimal 8 karakter</span>
+                        </div>
+                        <div class="rule-item">
+                            <div class="rule-dot"></div>
+                            <span>Huruf besar (A-Z)</span>
+                        </div>
+                        <div class="rule-item">
+                            <div class="rule-dot"></div>
+                            <span>Huruf kecil (a-z)</span>
+                        </div>
+                        <div class="rule-item">
+                            <div class="rule-dot"></div>
+                            <span>Angka (0-9)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div style="margin-top: 25px;">
+                    <button class="wf-btn" style="background: #222; color: #fff; width: 100%; padding: 12px;">[ SIMPAN ADMIN ]</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>

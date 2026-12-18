@@ -1,0 +1,241 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-07-23T07:14:31Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "relation",
+  "id": 15591846,
+  "bounds": {
+    "minlat": -7.8591662,
+    "minlon": 111.9979949,
+    "maxlat": -7.7895111,
+    "maxlon": 112.0377146
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Kota",
+    "type": "boundary",
+    "wikidata": "Q12252312",
+    "wikipedia": "id:Kota, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 15591847,
+  "bounds": {
+    "minlat": -7.8763162,
+    "minlon": 112.0165579,
+    "maxlat": -7.8188261,
+    "maxlon": 112.0824328
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Pesantren",
+    "type": "boundary",
+    "wikidata": "Q12252314",
+    "wikipedia": "id:Pesantren, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 16836732,
+  "bounds": {
+    "minlat": -7.8687972,
+    "minlon": 111.7969894,
+    "maxlat": -7.8083094,
+    "maxlon": 112.0081969
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Semen",
+    "type": "boundary",
+    "wikidata": "Q7887443",
+    "wikipedia": "id:Semen, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 16836733,
+  "bounds": {
+    "minlat": -7.9625134,
+    "minlon": 111.7975010,
+    "maxlat": -7.8479640,
+    "maxlon": 111.9944266
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Mojo",
+    "type": "boundary",
+    "wikidata": "Q7886734",
+    "wikipedia": "id:Mojo, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 17459563,
+  "bounds": {
+    "minlat": -7.9333542,
+    "minlon": 112.1639799,
+    "maxlat": -7.7799001,
+    "maxlon": 112.3044813
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Puncu",
+    "type": "boundary",
+    "wikidata": "Q7887270",
+    "wikipedia": "id:Puncu, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 18928541,
+  "bounds": {
+    "minlat": -7.8526897,
+    "minlon": 112.0060728,
+    "maxlat": -7.8325287,
+    "maxlon": 112.0345019
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Ngronggo",
+    "type": "boundary",
+    "wikidata": "Q14646997",
+    "wikipedia": "id:Ngronggo, Kota, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 18928542,
+  "bounds": {
+    "minlat": -7.8567544,
+    "minlon": 111.9979949,
+    "maxlat": -7.8440850,
+    "maxlon": 112.0176463
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Manisrenggo",
+    "type": "boundary",
+    "wikidata": "Q12496748",
+    "wikipedia": "id:Manisrenggo, Kota, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 18928543,
+  "bounds": {
+    "minlat": -7.8591662,
+    "minlon": 112.0147030,
+    "maxlat": -7.8433182,
+    "maxlon": 112.0297470
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Rejomulyo",
+    "type": "boundary",
+    "wikidata": "Q12508339",
+    "wikipedia": "id:Rejomulyo, Kota, Kediri"
+  }
+},
+{
+  "type": "relation",
+  "id": 19613624,
+  "bounds": {
+    "minlat": -7.9133583,
+    "minlon": 112.1316361,
+    "maxlat": -7.8804807,
+    "maxlon": 112.1752268
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Tempurejo",
+    "type": "boundary",
+    "wikidata": "Q13097896"
+  }
+},
+{
+  "type": "relation",
+  "id": 19613625,
+  "bounds": {
+    "minlat": -7.9341439,
+    "minlon": 112.1066871,
+    "maxlat": -7.8127750,
+    "maxlon": 112.3028259
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Plosoklaten",
+    "type": "boundary",
+    "wikidata": "Q7887201"
+  }
+},
+{
+  "type": "relation",
+  "id": 19613669,
+  "bounds": {
+    "minlat": -7.8790263,
+    "minlon": 112.0615194,
+    "maxlat": -7.7660209,
+    "maxlon": 112.1580311
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Gurah",
+    "type": "boundary",
+    "wikidata": "Q7886467"
+  }
+},
+{
+  "type": "relation",
+  "id": 19621557,
+  "bounds": {
+    "minlat": -7.9619508,
+    "minlon": 112.0503466,
+    "maxlat": -7.8432533,
+    "maxlon": 112.1752268
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Wates",
+    "type": "boundary",
+    "wikidata": "Q7887524"
+  }
+},
+{
+  "type": "relation",
+  "id": 19621663,
+  "bounds": {
+    "minlat": -7.9776055,
+    "minlon": 112.1074117,
+    "maxlat": -7.9017739,
+    "maxlon": 112.3006744
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Ngancar",
+    "type": "boundary",
+    "wikidata": "Q7886794"
+  }
+}
+
+  ]
+}
